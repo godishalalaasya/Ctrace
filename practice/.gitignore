@@ -1,0 +1,9 @@
+# Build artifacts
+*.o
+*.out
+a.out
+
+# Outputs of copy_file.c
+copy
+source.txt
+destination.txt
