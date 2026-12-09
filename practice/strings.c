@@ -1,7 +1,7 @@
-
 #include <stdio.h>
+
 int main() {
-  int a[500];
-  scanf("%s", a);
+  char a[500];
+  scanf("%499s", a);
   printf("%s", a);
 }

@@ -1,9 +1,17 @@
 #include <stdio.h>
-int main() {
-  struct person charan {
-    charan.age = 15 charan.salary = #ifndef FILE_H
-#define FILE_H
 
-#endif /* end of include guard: FILE_H */
-  }
+struct person {
+  char name[50];
+  int age;
+  float salary;
+};
+
+int main() {
+  struct person charan = {"charan", 15, 50000.0};
+
+  printf("name: %s\n", charan.name);
+  printf("age: %d\n", charan.age);
+  printf("salary: %.2f\n", charan.salary);
+
+  return 0;
 }
