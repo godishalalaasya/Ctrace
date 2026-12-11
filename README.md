@@ -258,6 +258,7 @@ Memory safety was checked with AddressSanitizer and LeakSanitizer, using a scrip
 | Queue wrap-around | Rear wrapped from 3 to 0 after dequeue/enqueue; order preserved |
 | Binary search on unsorted input | Warned, offered to sort; accept sorted and searched, decline cancelled |
 | Linked list allocation/free cycle | LeakSanitizer reported zero leaks |
+| End of input at any menu | Clean exit; pending list nodes still freed, zero leaks |
 
 ## Roadmap
 

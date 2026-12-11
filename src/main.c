@@ -44,6 +44,9 @@ static void stack_menu(void)
         printf("0. Back\n");
 
         int choice = get_int("Select an option: ", 0, 6);
+        if (feof(stdin)) {
+            break;
+        }
         if (choice == 0) {
             break;
         }
@@ -120,6 +123,9 @@ static void queue_menu(void)
         printf("0. Back\n");
 
         int choice = get_int("Select an option: ", 0, 6);
+        if (feof(stdin)) {
+            break;
+        }
         if (choice == 0) {
             break;
         }
@@ -198,7 +204,7 @@ static void linked_list_menu(void)
         printf("0. Back\n");
 
         int choice = get_int("Select an option: ", 0, 8);
-        if (choice == 0) {
+        if (feof(stdin) || choice == 0) {
             break;
         }
 
@@ -314,6 +320,9 @@ static void sorting_menu(bool animation_enabled)
         printf("0. Back\n");
 
         int choice = get_int("Select an option: ", 0, 6);
+        if (feof(stdin)) {
+            break;
+        }
         if (choice == 0) {
             break;
         }
@@ -435,6 +444,11 @@ int main(void)
         print_main_menu(animation_enabled);
 
         int choice = get_int("Select an option: ", 1, 7);
+        if (feof(stdin)) {
+            printf("\nEnd of input. Goodbye.\n");
+            break;
+        }
+
         switch (choice) {
         case 1:
             stack_menu();
@@ -462,4 +476,6 @@ int main(void)
             break;
         }
     }
+
+    return EXIT_SUCCESS;
 }

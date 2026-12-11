@@ -23,7 +23,8 @@
 #define COLOR_MAGENTA "\033[35m"
 #define COLOR_CYAN    "\033[36m"
 
-/* Prompts until a whole number in [min, max] is entered, then returns it. */
+/* Prompts until a whole number in [min, max] is entered, then returns it.
+   On end of input it returns min; callers can stop by checking feof(stdin). */
 int get_int(const char *prompt, int min, int max);
 
 /* Clears the terminal when it is an interactive display. */

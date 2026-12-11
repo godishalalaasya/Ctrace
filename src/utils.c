@@ -49,8 +49,8 @@ int get_int(const char *prompt, int min, int max)
         fflush(stdout);
 
         if (!read_input_line(buffer, sizeof buffer)) {
-            printf("\nEnd of input reached. Exiting.\n");
-            exit(EXIT_SUCCESS);
+            /* Return a deterministic value so callers can check feof(stdin). */
+            return min;
         }
 
         errno = 0;
@@ -131,22 +131,34 @@ bool read_array(int *arr, int *count)
     printf("0. Cancel\n");
 
     int method = get_int("Choose: ", 0, 2);
-    if (method == 0) {
+    if (feof(stdin) || method == 0) {
         return false;
     }
 
     char prompt[64];
     snprintf(prompt, sizeof prompt, "Array size (1-%d): ", ARRAY_MAX);
     int size = get_int(prompt, 1, ARRAY_MAX);
+    if (feof(stdin)) {
+        return false;
+    }
 
     if (method == 1) {
         for (int i = 0; i < size; i++) {
             snprintf(prompt, sizeof prompt, "Element %d: ", i + 1);
             arr[i] = get_int(prompt, VALUE_MIN, VALUE_MAX);
+            if (feof(stdin)) {
+                return false;
+            }
         }
     } else {
         int low = get_int("Minimum value: ", VALUE_MIN, VALUE_MAX);
+        if (feof(stdin)) {
+            return false;
+        }
         int high = get_int("Maximum value: ", low, VALUE_MAX);
+        if (feof(stdin)) {
+            return false;
+        }
         int span = high - low + 1;
         for (int i = 0; i < size; i++) {
             arr[i] = low + rand() % span;
