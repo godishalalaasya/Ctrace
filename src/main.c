@@ -307,9 +307,12 @@ static void sorting_menu(bool animation_enabled)
         printf("1. Bubble sort\n");
         printf("2. Selection sort\n");
         printf("3. Insertion sort\n");
+        printf("4. Merge sort\n");
+        printf("5. Quick sort\n");
+        printf("6. Compare all algorithms\n");
         printf("0. Back\n");
 
-        int choice = get_int("Select an option: ", 0, 3);
+        int choice = get_int("Select an option: ", 0, 6);
         if (choice == 0) {
             break;
         }
@@ -323,6 +326,12 @@ static void sorting_menu(bool animation_enabled)
 
         printf("\nOriginal array: ");
         print_array(arr, count);
+
+        if (choice == 6) {
+            sort_compare_all(arr, count);
+            printf("\n");
+            continue;
+        }
 
         SortOptions options = { .animate = animation_enabled, .verbose = true };
         SortStats stats = { 0, 0 };
@@ -339,6 +348,14 @@ static void sorting_menu(bool animation_enabled)
         case 3:
             printf("\n%sInsertion sort%s\n", COLOR_BOLD, COLOR_RESET);
             sort_insertion(arr, count, &options, &stats);
+            break;
+        case 4:
+            printf("\n%sMerge sort%s\n", COLOR_BOLD, COLOR_RESET);
+            sort_merge(arr, count, &options, &stats);
+            break;
+        case 5:
+            printf("\n%sQuick sort%s\n", COLOR_BOLD, COLOR_RESET);
+            sort_quick(arr, count, &options, &stats);
             break;
         default:
             break;

@@ -184,3 +184,25 @@ void print_array_colored(const int *arr, int count, int index_a, int index_b,
     }
     printf("]\n");
 }
+
+/* Colors every slot inside an inclusive range for merge and partition steps. */
+void print_array_range(const int *arr, int count, int start, int end,
+                       const char *color)
+{
+    printf("[");
+    for (int i = 0; i < count; i++) {
+        bool highlighted = (i >= start && i <= end);
+
+        if (i > 0) {
+            printf(", ");
+        }
+        if (highlighted) {
+            printf("%s", color);
+        }
+        printf("%d", arr[i]);
+        if (highlighted) {
+            printf("%s", COLOR_RESET);
+        }
+    }
+    printf("]\n");
+}

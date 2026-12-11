@@ -15,7 +15,7 @@ C Trace is a menu-driven Data Structures and Algorithms visualizer, written in p
 | 3 | Circular queue       | ✅ DONE        |
 | 4 | Singly linked list   | ✅ DONE        |
 | 5 | Basic sorting        | ✅ DONE        |
-| 6 | Advanced sorting     | ⬜ NOT STARTED |
+| 6 | Advanced sorting     | ✅ DONE        |
 | 7 | Searching            | ⬜ NOT STARTED |
 | 8 | Quality pass         | ⬜ NOT STARTED |
 | 9 | Documentation        | ⬜ NOT STARTED |
@@ -201,9 +201,9 @@ Bubble sort reaches O(n) in the best case only if it stops early when a pass mak
 
 ### Algorithms
 - [x] Bubble, selection, insertion sort
-- [ ] Merge sort, quick sort
+- [x] Merge sort, quick sort
 - [ ] Linear search, binary search
-- [ ] Algorithm comparison table
+- [x] Algorithm comparison table
 
 ### Visualization
 - [ ] Step-by-step output for every operation

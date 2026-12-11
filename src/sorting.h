@@ -27,4 +27,15 @@ void sort_selection(int *arr, int count, const SortOptions *options,
 void sort_insertion(int *arr, int count, const SortOptions *options,
                     SortStats *stats);
 
+/* Sorts with recursive merge sort, printing splits and merges when verbose. */
+void sort_merge(int *arr, int count, const SortOptions *options,
+                SortStats *stats);
+
+/* Sorts with recursive quick sort, printing pivots and partitions. */
+void sort_quick(int *arr, int count, const SortOptions *options,
+                SortStats *stats);
+
+/* Runs every sort on copies of one array and prints the counters table. */
+void sort_compare_all(const int *arr, int count);
+
 #endif /* SORTING_H */

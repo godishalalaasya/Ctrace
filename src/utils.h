@@ -42,4 +42,8 @@ bool read_array(int *arr, int *count);
 void print_array_colored(const int *arr, int count, int index_a, int index_b,
                          const char *color_a, const char *color_b);
 
+/* Prints an array while coloring the inclusive range [start, end]. */
+void print_array_range(const int *arr, int count, int start, int end,
+                       const char *color);
+
 #endif /* UTILS_H */
