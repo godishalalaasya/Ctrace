@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <time.h>
 
+#include "linkedlist.h"
 #include "queue.h"
 #include "stack.h"
 #include "utils.h"
@@ -175,6 +176,126 @@ static void queue_menu(void)
     }
 }
 
+/* Runs the linked list sub-menu until the user returns to the main menu. */
+static void linked_list_menu(void)
+{
+    LinkedList list;
+    list_init(&list);
+    clear_screen();
+
+    for (;;) {
+        printf("=== Linked List ===\n");
+        printf("1. Insert at head\n");
+        printf("2. Insert at tail\n");
+        printf("3. Insert at position\n");
+        printf("4. Delete by value\n");
+        printf("5. Delete by position\n");
+        printf("6. Search\n");
+        printf("7. Reverse\n");
+        printf("8. Display\n");
+        printf("0. Back\n");
+
+        int choice = get_int("Select an option: ", 0, 8);
+        if (choice == 0) {
+            break;
+        }
+
+        switch (choice) {
+        case 1: {
+            int value = get_int("Value: ", VALUE_MIN, VALUE_MAX);
+            if (list_insert_head(&list, value)) {
+                printf("insert_head(%d)\n", value);
+            }
+            list_display(&list);
+            break;
+        }
+        case 2: {
+            int value = get_int("Value: ", VALUE_MIN, VALUE_MAX);
+            if (list_insert_tail(&list, value)) {
+                printf("insert_tail(%d)\n", value);
+            }
+            list_display(&list);
+            break;
+        }
+        case 3: {
+            char prompt[64];
+            int maximum = list.size + 1;
+            snprintf(prompt, sizeof prompt,
+                     "Position (1-%d, %d = tail): ", maximum, maximum);
+            int position = get_int(prompt, 1, maximum);
+            int value = get_int("Value: ", VALUE_MIN, VALUE_MAX);
+            if (list_insert_position(&list, position, value)) {
+                printf("insert_position(%d, %d)\n", position, value);
+            }
+            list_display(&list);
+            break;
+        }
+        case 4: {
+            if (list.size == 0) {
+                printf("%sList is empty: nothing to delete.%s\n",
+                       COLOR_RED, COLOR_RESET);
+            } else {
+                int value = get_int("Value: ", VALUE_MIN, VALUE_MAX);
+                if (list_delete_value(&list, value)) {
+                    printf("Deleted %d.\n", value);
+                } else {
+                    printf("Value %d not found.\n", value);
+                }
+            }
+            list_display(&list);
+            break;
+        }
+        case 5: {
+            if (list.size == 0) {
+                printf("%sList is empty: nothing to delete.%s\n",
+                       COLOR_RED, COLOR_RESET);
+            } else {
+                int position = get_int("Position: ", 1, list.size);
+                if (list_delete_position(&list, position)) {
+                    printf("Deleted node at position %d.\n", position);
+                }
+            }
+            list_display(&list);
+            break;
+        }
+        case 6: {
+            if (list.size == 0) {
+                printf("%sList is empty: value not found.%s\n",
+                       COLOR_RED, COLOR_RESET);
+            } else {
+                int value = get_int("Value: ", VALUE_MIN, VALUE_MAX);
+                int position = list_search(&list, value);
+                if (position < 0) {
+                    printf("Value %d not found.\n", value);
+                } else {
+                    printf("Found %d at position %d.\n", value, position);
+                }
+            }
+            list_display(&list);
+            break;
+        }
+        case 7:
+            if (list.size == 0) {
+                printf("%sList is empty: nothing to reverse.%s\n",
+                       COLOR_RED, COLOR_RESET);
+            } else {
+                list_reverse(&list);
+                printf("reverse()\n");
+            }
+            list_display(&list);
+            break;
+        case 8:
+            list_display(&list);
+            break;
+        default:
+            break;
+        }
+        printf("\n");
+    }
+
+    list_free(&list);
+}
+
 /* Temporary placeholder used until each section is implemented. */
 static void placeholder_menu(const char *name)
 {
@@ -203,7 +324,7 @@ int main(void)
             queue_menu();
             break;
         case 3:
-            placeholder_menu("Linked List");
+            linked_list_menu();
             break;
         case 4:
             placeholder_menu("Sorting");
