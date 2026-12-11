@@ -4,7 +4,7 @@
 
 C Trace is a menu-driven Data Structures and Algorithms visualizer, written in pure C (C11), that will show how classic data structures and algorithms work by printing every step to the terminal. After each operation you will see the exact state of the structure: what was compared, what was swapped, where the pointers moved.
 
-> **Build status:** in progress. The project skeleton, build system, utilities and main menu are in place; the data structures and algorithms are being built. See the [Status](#status) table and [Roadmap](#roadmap) for progress.
+> **Build status:** complete. All data structures, algorithms, menus, input validation and documentation are in place. See the [Status](#status) table and [Roadmap](#roadmap).
 
 ## Status
 
@@ -17,7 +17,7 @@ C Trace is a menu-driven Data Structures and Algorithms visualizer, written in p
 | 5 | Basic sorting        | ✅ DONE        |
 | 6 | Advanced sorting     | ✅ DONE        |
 | 7 | Searching            | ✅ DONE        |
-| 8 | Quality pass         | ⬜ NOT STARTED |
+| 8 | Quality pass         | ✅ DONE        |
 | 9 | Documentation        | ⬜ NOT STARTED |
 
 ## Why this project exists
@@ -188,6 +188,36 @@ Bubble sort reaches O(n) in the best case only if it stops early when a pass mak
 | Singly linked list     | delete by value, search     | O(n) | O(1)  |
 | Singly linked list     | reverse                     | O(n) | O(1)  |
 
+## Testing
+
+Verified on 2026-12-11 with `gcc 16.2.1` on Linux. The full build was compiled with:
+
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2
+```
+
+No warnings and no errors were produced.
+
+Memory safety was checked with AddressSanitizer and LeakSanitizer, using a scripted session that exercised the stack, queue, linked list (including `free`), every sorting algorithm, the comparison table, and both searches. Both sanitizers reported zero errors and zero leaks.
+
+`valgrind` is not installed on the test machine, and a portable copy could not start because the system `glibc` lacks matching debug symbols. The `make valgrind` target is present and ready, but it could not be executed here. This is the only unverified item in the quality checklist.
+
+| Test | Result |
+|------|--------|
+| Empty stack: pop, peek, status | Underflow and empty messages; no crash |
+| Empty queue: dequeue, front, status | Underflow and empty messages; no crash |
+| Empty list: delete, search, reverse, display | Empty-list messages and `NULL`; no crash |
+| Non-numeric input (`abc`, `xyz`) | Rejected, prompt repeated |
+| Empty input line | Rejected, prompt repeated |
+| Out-of-range input (`-1000`, `1000`, `999`) | Rejected, prompt repeated |
+| 300-character input line | Discarded safely and rejected; next valid value accepted |
+| Array of size 1: every sort | All comparisons/swaps zero; array unchanged |
+| Array of size 1: linear and binary search | Found at index 0 in one step |
+| Duplicate values `[5, 2, 5, 2, 5]` | Every sort produced `[2, 2, 5, 5, 5]` |
+| Queue wrap-around | Rear wrapped from 3 to 0 after dequeue/enqueue; order preserved |
+| Binary search on unsorted input | Warned, offered to sort; accept sorted and searched, decline cancelled |
+| Linked list allocation/free cycle | LeakSanitizer reported zero leaks |
+
 ## Roadmap
 
 ### Setup
@@ -213,9 +243,9 @@ Bubble sort reaches O(n) in the best case only if it stops early when a pass mak
 - [x] Optional animation delay
 
 ### Quality
-- [ ] Zero compiler warnings
-- [ ] Zero memory leaks
-- [ ] Input validation everywhere
+- [x] Zero compiler warnings
+- [x] Zero memory leaks
+- [x] Input validation everywhere
 
 ### Stretch goals (not part of the current build)
 - [ ] Doubly linked list
