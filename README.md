@@ -16,7 +16,7 @@ C Trace is a menu-driven Data Structures and Algorithms visualizer, written in p
 | 4 | Singly linked list   | ✅ DONE        |
 | 5 | Basic sorting        | ✅ DONE        |
 | 6 | Advanced sorting     | ✅ DONE        |
-| 7 | Searching            | ⬜ NOT STARTED |
+| 7 | Searching            | ✅ DONE        |
 | 8 | Quality pass         | ⬜ NOT STARTED |
 | 9 | Documentation        | ⬜ NOT STARTED |
 
@@ -66,6 +66,7 @@ Ctrace/
 │   ├── queue.c / .h      # circular queue
 │   ├── linkedlist.c / .h # singly linked list
 │   ├── sorting.c / .h    # all sorting algorithms
+│   ├── searching.c / .h  # linear and binary search
 │   ├── utils.c / .h      # input helpers, colors, delay, array printing
 ├── Makefile
 ├── README.md
@@ -202,11 +203,11 @@ Bubble sort reaches O(n) in the best case only if it stops early when a pass mak
 ### Algorithms
 - [x] Bubble, selection, insertion sort
 - [x] Merge sort, quick sort
-- [ ] Linear search, binary search
+- [x] Linear search, binary search
 - [x] Algorithm comparison table
 
 ### Visualization
-- [ ] Step-by-step output for every operation
+- [x] Step-by-step output for every operation
 - [x] ANSI color highlighting
 - [x] Comparison/swap counters
 - [x] Optional animation delay

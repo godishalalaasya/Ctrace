@@ -7,6 +7,7 @@
 
 #include "linkedlist.h"
 #include "queue.h"
+#include "searching.h"
 #include "sorting.h"
 #include "stack.h"
 #include "utils.h"
@@ -367,12 +368,59 @@ static void sorting_menu(bool animation_enabled)
     }
 }
 
-/* Temporary placeholder used until each section is implemented. */
-static void placeholder_menu(const char *name)
+/* Runs the searching sub-menu and prepares sorted input when needed. */
+static void searching_menu(void)
 {
-    printf("=== %s ===\n\n", name);
-    printf("This section will be added in a later phase.\n\n");
-    (void)get_int("Press 0 to return: ", 0, 0);
+    clear_screen();
+
+    for (;;) {
+        printf("=== Searching ===\n");
+        printf("1. Linear search\n");
+        printf("2. Binary search\n");
+        printf("0. Back\n");
+
+        int choice = get_int("Select an option: ", 0, 2);
+        if (choice == 0) {
+            break;
+        }
+
+        int arr[ARRAY_MAX];
+        int count = 0;
+        if (!read_array(arr, &count)) {
+            printf("Search cancelled.\n\n");
+            continue;
+        }
+
+        printf("\nArray: ");
+        print_array(arr, count);
+
+        int target = get_int("Target value: ", VALUE_MIN, VALUE_MAX);
+
+        if (choice == 1) {
+            search_linear(arr, count, target);
+        } else {
+            if (!search_is_sorted(arr, count)) {
+                printf("%sWarning: the array is not sorted; "
+                       "binary search requires sorted input.%s\n",
+                       COLOR_YELLOW, COLOR_RESET);
+                int sort_first = get_int(
+                    "Sort the array first? (1 = yes, 0 = no): ", 0, 1);
+                if (sort_first == 0) {
+                    printf("Binary search cancelled.\n\n");
+                    continue;
+                }
+
+                SortOptions options = { .animate = false, .verbose = false };
+                SortStats stats = { 0, 0 };
+                sort_insertion(arr, count, &options, &stats);
+
+                printf("Array sorted: ");
+                print_array(arr, count);
+            }
+            search_binary(arr, count, target);
+        }
+        printf("\n");
+    }
 }
 
 /* Runs the main menu loop until the user exits. */
@@ -401,7 +449,7 @@ int main(void)
             sorting_menu(animation_enabled);
             break;
         case 5:
-            placeholder_menu("Searching");
+            searching_menu();
             break;
         case 6:
             animation_enabled = !animation_enabled;
