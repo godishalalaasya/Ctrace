@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <time.h>
 
+#include "queue.h"
 #include "stack.h"
 #include "utils.h"
 
@@ -98,6 +99,82 @@ static void stack_menu(void)
     }
 }
 
+/* Runs the queue sub-menu until the user returns to the main menu. */
+static void queue_menu(void)
+{
+    Queue queue;
+    queue_init(&queue);
+    clear_screen();
+
+    for (;;) {
+        printf("=== Queue ===\n");
+        printf("1. Enqueue\n");
+        printf("2. Dequeue\n");
+        printf("3. Front\n");
+        printf("4. Is empty?\n");
+        printf("5. Is full?\n");
+        printf("6. Display\n");
+        printf("0. Back\n");
+
+        int choice = get_int("Select an option: ", 0, 6);
+        if (choice == 0) {
+            break;
+        }
+
+        switch (choice) {
+        case 1: {
+            int value = get_int("Value: ", VALUE_MIN, VALUE_MAX);
+            if (queue_enqueue(&queue, value)) {
+                printf("enqueue(%d)\n", value);
+            } else {
+                printf("%sQueue overflow: cannot enqueue %d (capacity %d).%s\n",
+                       COLOR_RED, value, QUEUE_CAPACITY, COLOR_RESET);
+            }
+            queue_display(&queue);
+            break;
+        }
+        case 2: {
+            int value = 0;
+            if (queue_dequeue(&queue, &value)) {
+                printf("dequeue() -> %d\n", value);
+            } else {
+                printf("%sQueue underflow: nothing to dequeue.%s\n",
+                       COLOR_RED, COLOR_RESET);
+            }
+            queue_display(&queue);
+            break;
+        }
+        case 3: {
+            int value = 0;
+            if (queue_front(&queue, &value)) {
+                printf("front() -> %d\n", value);
+            } else {
+                printf("%sQueue underflow: nothing at the front.%s\n",
+                       COLOR_RED, COLOR_RESET);
+            }
+            queue_display(&queue);
+            break;
+        }
+        case 4:
+            printf("Queue is %s.\n",
+                   queue_is_empty(&queue) ? "empty" : "not empty");
+            queue_display(&queue);
+            break;
+        case 5:
+            printf("Queue is %s.\n",
+                   queue_is_full(&queue) ? "full" : "not full");
+            queue_display(&queue);
+            break;
+        case 6:
+            queue_display(&queue);
+            break;
+        default:
+            break;
+        }
+        printf("\n");
+    }
+}
+
 /* Temporary placeholder used until each section is implemented. */
 static void placeholder_menu(const char *name)
 {
@@ -123,7 +200,7 @@ int main(void)
             stack_menu();
             break;
         case 2:
-            placeholder_menu("Queue");
+            queue_menu();
             break;
         case 3:
             placeholder_menu("Linked List");
