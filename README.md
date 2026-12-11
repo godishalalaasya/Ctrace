@@ -4,7 +4,21 @@
 
 C Trace is a menu-driven Data Structures and Algorithms visualizer, written in pure C (C11), that will show how classic data structures and algorithms work by printing every step to the terminal. After each operation you will see the exact state of the structure: what was compared, what was swapped, where the pointers moved.
 
-> **Build status:** in planning. The visualizer described below has not been built yet; only the [practice programs](practice/) are in the repository. See the [Roadmap](#roadmap) for progress.
+> **Build status:** in progress. The project skeleton, build system, utilities and main menu are in place; the data structures and algorithms are being built. See the [Status](#status) table and [Roadmap](#roadmap) for progress.
+
+## Status
+
+| # | Phase                | Status         |
+|---|----------------------|----------------|
+| 1 | Setup                | ✅ DONE        |
+| 2 | Stack                | ⬜ NOT STARTED |
+| 3 | Circular queue       | ⬜ NOT STARTED |
+| 4 | Singly linked list   | ⬜ NOT STARTED |
+| 5 | Basic sorting        | ⬜ NOT STARTED |
+| 6 | Advanced sorting     | ⬜ NOT STARTED |
+| 7 | Searching            | ⬜ NOT STARTED |
+| 8 | Quality pass         | ⬜ NOT STARTED |
+| 9 | Documentation        | ⬜ NOT STARTED |
 
 ## Why this project exists
 
@@ -25,8 +39,6 @@ Data structures are easiest to learn when you can watch them change. Textbook di
 
 ## Build and run
 
-These commands will work once the Makefile is added.
-
 Requirements: `gcc` (or any C11 compiler) and `make`. `valgrind` is optional.
 
 ```bash
@@ -45,19 +57,12 @@ gcc -Wall -Wextra -Wpedantic -std=c11
 
 ## Project structure
 
-Planned layout (`practice/` already exists):
-
 ```
 Ctrace/
 ├── practice/             # standalone beginner C exercises
 ├── src/
 │   ├── main.c            # main menu and sub-menus
-│   ├── stack.c / .h      # array-based stack
-│   ├── queue.c / .h      # circular queue
-│   ├── linkedlist.c / .h # singly linked list
-│   ├── sorting.c / .h    # all sorting algorithms
-│   ├── searching.c / .h  # linear and binary search
-│   └── utils.c / .h      # input helpers, colors, delay, array printing
+│   ├── utils.c / .h      # input helpers, colors, delay, array printing
 ├── Makefile
 ├── README.md
 ├── LICENSE
@@ -181,9 +186,9 @@ Bubble sort reaches O(n) in the best case only if it stops early when a pass mak
 ## Roadmap
 
 ### Setup
-- [ ] Project structure and Makefile
-- [ ] Utility functions (input validation, ANSI colors, delay)
-- [ ] Main menu skeleton
+- [x] Project structure and Makefile
+- [x] Utility functions (input validation, ANSI colors, delay)
+- [x] Main menu skeleton
 
 ### Data Structures
 - [ ] Stack

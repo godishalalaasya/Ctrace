@@ -1,0 +1,5 @@
+# Build artifacts
+c_trace
+build/
+*.o
+*.out
