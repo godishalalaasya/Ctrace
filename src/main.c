@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <time.h>
 
+#include "stack.h"
 #include "utils.h"
 
 /* Prints the top-level menu and the current animation state. */
@@ -19,6 +20,82 @@ static void print_main_menu(bool animation_enabled)
     printf("5. Searching\n");
     printf("6. Toggle animation (on/off)\n");
     printf("7. Exit\n");
+}
+
+/* Runs the stack sub-menu until the user returns to the main menu. */
+static void stack_menu(void)
+{
+    Stack stack;
+    stack_init(&stack);
+    clear_screen();
+
+    for (;;) {
+        printf("=== Stack ===\n");
+        printf("1. Push\n");
+        printf("2. Pop\n");
+        printf("3. Peek\n");
+        printf("4. Is empty?\n");
+        printf("5. Is full?\n");
+        printf("6. Display\n");
+        printf("0. Back\n");
+
+        int choice = get_int("Select an option: ", 0, 6);
+        if (choice == 0) {
+            break;
+        }
+
+        switch (choice) {
+        case 1: {
+            int value = get_int("Value: ", VALUE_MIN, VALUE_MAX);
+            if (stack_push(&stack, value)) {
+                printf("push(%d)\n", value);
+            } else {
+                printf("%sStack overflow: cannot push %d (capacity %d).%s\n",
+                       COLOR_RED, value, STACK_CAPACITY, COLOR_RESET);
+            }
+            stack_display(&stack);
+            break;
+        }
+        case 2: {
+            int value = 0;
+            if (stack_pop(&stack, &value)) {
+                printf("pop() -> %d\n", value);
+            } else {
+                printf("%sStack underflow: nothing to pop.%s\n",
+                       COLOR_RED, COLOR_RESET);
+            }
+            stack_display(&stack);
+            break;
+        }
+        case 3: {
+            int value = 0;
+            if (stack_peek(&stack, &value)) {
+                printf("peek() -> %d\n", value);
+            } else {
+                printf("%sStack underflow: nothing to peek.%s\n",
+                       COLOR_RED, COLOR_RESET);
+            }
+            stack_display(&stack);
+            break;
+        }
+        case 4:
+            printf("Stack is %s.\n",
+                   stack_is_empty(&stack) ? "empty" : "not empty");
+            stack_display(&stack);
+            break;
+        case 5:
+            printf("Stack is %s.\n",
+                   stack_is_full(&stack) ? "full" : "not full");
+            stack_display(&stack);
+            break;
+        case 6:
+            stack_display(&stack);
+            break;
+        default:
+            break;
+        }
+        printf("\n");
+    }
 }
 
 /* Temporary placeholder used until each section is implemented. */
@@ -43,7 +120,7 @@ int main(void)
         int choice = get_int("Select an option: ", 1, 7);
         switch (choice) {
         case 1:
-            placeholder_menu("Stack");
+            stack_menu();
             break;
         case 2:
             placeholder_menu("Queue");
