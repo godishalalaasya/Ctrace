@@ -183,6 +183,8 @@ Merge sort                 5       -
 Quick sort                 5       2
 ```
 
+Merge sort reports `-` for swaps because it arranges values in a temporary buffer instead of swapping pairs. Its comparisons are counted normally.
+
 ### Searching (binary search)
 
 ```
@@ -225,7 +227,7 @@ Bubble sort reaches O(n) in the best case only if it stops early when a pass mak
 | Circular queue (array) | enqueue / dequeue / front   | O(1) | O(1)  |
 | Singly linked list     | insert at head              | O(1) | O(1)  |
 | Singly linked list     | insert at tail              | O(n) | O(1)  |
-| Singly linked list     | insert / delete at position| O(n) | O(1)  |
+| Singly linked list     | insert / delete at position | O(n) | O(1)  |
 | Singly linked list     | delete by value, search     | O(n) | O(1)  |
 | Singly linked list     | reverse                     | O(n) | O(1)  |
 
@@ -250,7 +252,8 @@ Memory safety was checked with AddressSanitizer and LeakSanitizer, using a scrip
 | Empty list: delete, search, reverse, display | Empty-list messages and `NULL`; no crash |
 | Non-numeric input (`abc`, `xyz`) | Rejected, prompt repeated |
 | Empty input line | Rejected, prompt repeated |
-| Out-of-range input (`-1000`, `1000`, `999`) | Rejected, prompt repeated |
+| Out-of-range input (`-1000`, `1000`) | Rejected, prompt repeated |
+| Boundary values `-999` and `999` | Accepted, pushed and popped correctly |
 | 300-character input line | Discarded safely and rejected; next valid value accepted |
 | Array of size 1: every sort | All comparisons/swaps zero; array unchanged |
 | Array of size 1: linear and binary search | Found at index 0 in one step |
