@@ -2,7 +2,7 @@
 
 **See every step. Understand every structure.**
 
-C Trace is a menu-driven Data Structures and Algorithms visualizer, written in pure C (C11), that will show how classic data structures and algorithms work by printing every step to the terminal. After each operation you will see the exact state of the structure: what was compared, what was swapped, where the pointers moved.
+C Trace is a menu-driven Data Structures and Algorithms visualizer, written in pure C (C11), that shows how classic data structures and algorithms work by printing every step to the terminal. After each operation you see the exact state of the structure: what was compared, what was swapped, where the pointers moved.
 
 > **Build status:** complete. All data structures, algorithms, menus, input validation and documentation are in place. See the [Status](#status) table and [Roadmap](#roadmap).
 
@@ -18,13 +18,13 @@ C Trace is a menu-driven Data Structures and Algorithms visualizer, written in p
 | 6 | Advanced sorting     | ✅ DONE        |
 | 7 | Searching            | ✅ DONE        |
 | 8 | Quality pass         | ✅ DONE        |
-| 9 | Documentation        | ⬜ NOT STARTED |
+| 9 | Documentation        | ✅ DONE        |
 
 ## Why this project exists
 
 Data structures are easiest to learn when you can watch them change. Textbook diagrams are static, and debuggers are noisy. C Trace aims to sit in between: a small, readable C codebase that narrates what it is doing, written to show the fundamentals (pointers, structs, `malloc`/`free`) rather than hide them.
 
-## Planned features
+## Features
 
 - **Stack** (array-based): push, pop, peek, is_empty, is_full, display
 - **Circular queue**: enqueue, dequeue, front, is_empty, is_full, display with front/rear markers and indices
@@ -49,7 +49,7 @@ make valgrind   # run under valgrind to check for memory leaks
 make clean      # remove build artifacts
 ```
 
-The goal is zero warnings with these flags:
+The build is warning-free with these flags:
 
 ```bash
 gcc -Wall -Wextra -Wpedantic -std=c11
@@ -78,6 +78,8 @@ Ctrace/
 
 ```
 === C Trace ===
+Animation: OFF
+
 1. Stack
 2. Queue
 3. Linked List
@@ -87,18 +89,22 @@ Ctrace/
 7. Exit
 ```
 
-Each option opens a sub-menu and returns here when finished.
+Options 1–5 each open a sub-menu and return here when finished. Option 6 toggles the animation delay, and option 7 exits.
 
 ## Example output
 
-These are illustrations of the intended output, not captured from a running program.
-
-> Colors appear in the terminal; here highlighted elements are marked with `*`.
+Captured from real sessions. Repeated menu prompts are trimmed and ANSI color escapes are removed; in a terminal, compared and swapped values are highlighted.
 
 ### Stack
 
 ```
-push(30)
+Value: push(10)
+[10] <- top
+
+Value: push(20)
+[10 | 20] <- top
+
+Value: push(30)
 [10 | 20 | 30] <- top
 
 pop() -> 30
@@ -108,16 +114,31 @@ pop() -> 30
 ### Queue
 
 ```
-enqueue(40)
-index:  0    1    2    3
-       [10 | 20 | 30 | 40]
-        ^front         ^rear
+dequeue() -> 10
+index :    0    1    2    3
+slots : [ --][ 20][ 30][ --]
+                ^ front
+                          ^ rear (next free)
+front = 1   rear = 3   count = 2/4
+
+Value: enqueue(40)
+index :    0    1    2    3
+slots : [ --][ 20][ 30][ 40]
+                ^ front
+           ^ rear (next free)
+front = 1   rear = 0   count = 3/4
 ```
 
 ### Linked list
 
 ```
-insert_head(5)
+Value: insert_head(5)
+5 -> NULL
+
+Value: insert_tail(10)
+5 -> 10 -> NULL
+
+Value: insert_tail(20)
 5 -> 10 -> 20 -> NULL
 
 reverse()
@@ -127,30 +148,50 @@ reverse()
 ### Sorting (bubble sort)
 
 ```
-Pass 1: [ *5*, *3*, 8, 1 ]  compare 5 > 3 -> swap
-Pass 1: [ 3, *5*, *8*, 1 ]  compare 5 < 8 -> no swap
-...
+Original array: [5, 3, 8, 1]
+
+Bubble sort
+Pass 1: compare 5 > 3 -> swap
+[3, 5, 8, 1]
+Pass 1: compare 5 <= 8 -> no swap
+[3, 5, 8, 1]
+Pass 1: compare 8 > 1 -> swap
+[3, 5, 1, 8]
+Pass 1 complete: [3, 5, 1, 8]
+Pass 2: compare 3 <= 5 -> no swap
+[3, 5, 1, 8]
+Pass 2: compare 5 > 1 -> swap
+[3, 1, 5, 8]
+Pass 2 complete: [3, 1, 5, 8]
+Pass 3: compare 3 > 1 -> swap
+[1, 3, 5, 8]
+Pass 3 complete: [1, 3, 5, 8]
+
 Comparisons: 6   Swaps: 4
+Sorted array: [1, 3, 5, 8]
 ```
 
 ### Compare all algorithms
 
 ```
 Algorithm        Comparisons   Swaps
-Bubble sort               45      22
-Selection sort            45       8
-Insertion sort            30      22
-Merge sort                23       -
-Quick sort                27      11
+--------------------------------------
+Bubble sort                6       4
+Selection sort             6       2
+Insertion sort             5       4
+Merge sort                 5       -
+Quick sort                 5       2
 ```
 
 ### Searching (binary search)
 
 ```
-Step 1: low=0 mid=4 high=9  -> 42 > 23, search left
-Step 2: low=0 mid=1 high=3  -> 15 < 23, search right
-Step 3: low=2 mid=2 high=3  -> found at index 2
-Steps taken: 3
+Array: [2, 5, 8, 12, 15, 23, 27, 31, 42, 50]
+Target value: Binary search for 23
+Step 1: low=0 mid=4 high=9 -> arr[4] = 15 < 23, search right
+Step 2: low=5 mid=7 high=9 -> arr[7] = 31 > 23, search left
+Step 3: low=5 mid=5 high=6 -> arr[5] = 23 == 23 -> found
+Found 23 at index 5. Steps taken: 3
 ```
 
 ## Complexity
@@ -167,7 +208,7 @@ Steps taken: 3
 
 Bubble sort reaches O(n) in the best case only if it stops early when a pass makes no swaps.
 
-\* Average case. Quick sort can use O(n) stack space in the worst case unless it recurses only into the smaller partition.
+\* Quick sort recurses only into the smaller partition and loops over the larger one, so stack depth stays O(log n) in the worst case.
 
 ### Searching
 
