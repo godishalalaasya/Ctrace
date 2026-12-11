@@ -7,6 +7,7 @@
 
 #include "linkedlist.h"
 #include "queue.h"
+#include "sorting.h"
 #include "stack.h"
 #include "utils.h"
 
@@ -296,6 +297,59 @@ static void linked_list_menu(void)
     list_free(&list);
 }
 
+/* Runs the sorting sub-menu and feeds every run a fresh array. */
+static void sorting_menu(bool animation_enabled)
+{
+    clear_screen();
+
+    for (;;) {
+        printf("=== Sorting ===\n");
+        printf("1. Bubble sort\n");
+        printf("2. Selection sort\n");
+        printf("3. Insertion sort\n");
+        printf("0. Back\n");
+
+        int choice = get_int("Select an option: ", 0, 3);
+        if (choice == 0) {
+            break;
+        }
+
+        int arr[ARRAY_MAX];
+        int count = 0;
+        if (!read_array(arr, &count)) {
+            printf("Sorting cancelled.\n\n");
+            continue;
+        }
+
+        printf("\nOriginal array: ");
+        print_array(arr, count);
+
+        SortOptions options = { .animate = animation_enabled, .verbose = true };
+        SortStats stats = { 0, 0 };
+
+        switch (choice) {
+        case 1:
+            printf("\n%sBubble sort%s\n", COLOR_BOLD, COLOR_RESET);
+            sort_bubble(arr, count, &options, &stats);
+            break;
+        case 2:
+            printf("\n%sSelection sort%s\n", COLOR_BOLD, COLOR_RESET);
+            sort_selection(arr, count, &options, &stats);
+            break;
+        case 3:
+            printf("\n%sInsertion sort%s\n", COLOR_BOLD, COLOR_RESET);
+            sort_insertion(arr, count, &options, &stats);
+            break;
+        default:
+            break;
+        }
+
+        printf("Sorted array: ");
+        print_array(arr, count);
+        printf("\n");
+    }
+}
+
 /* Temporary placeholder used until each section is implemented. */
 static void placeholder_menu(const char *name)
 {
@@ -327,7 +381,7 @@ int main(void)
             linked_list_menu();
             break;
         case 4:
-            placeholder_menu("Sorting");
+            sorting_menu(animation_enabled);
             break;
         case 5:
             placeholder_menu("Searching");

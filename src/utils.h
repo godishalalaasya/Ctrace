@@ -35,4 +35,11 @@ void delay_step(bool animation_enabled);
 /* Prints an integer array as [1, 2, 3] followed by a newline. */
 void print_array(const int *arr, int count);
 
+/* Prompts for manual or random array input; returns false if cancelled. */
+bool read_array(int *arr, int *count);
+
+/* Prints an array while coloring up to two selected indices. */
+void print_array_colored(const int *arr, int count, int index_a, int index_b,
+                         const char *color_a, const char *color_b);
+
 #endif /* UTILS_H */

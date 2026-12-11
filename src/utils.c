@@ -121,3 +121,66 @@ void print_array(const int *arr, int count)
     }
     printf("]\n");
 }
+
+/* Collects a manual array or fills one with values from a chosen range. */
+bool read_array(int *arr, int *count)
+{
+    printf("\nInput method:\n");
+    printf("1. Manual input\n");
+    printf("2. Random generation\n");
+    printf("0. Cancel\n");
+
+    int method = get_int("Choose: ", 0, 2);
+    if (method == 0) {
+        return false;
+    }
+
+    char prompt[64];
+    snprintf(prompt, sizeof prompt, "Array size (1-%d): ", ARRAY_MAX);
+    int size = get_int(prompt, 1, ARRAY_MAX);
+
+    if (method == 1) {
+        for (int i = 0; i < size; i++) {
+            snprintf(prompt, sizeof prompt, "Element %d: ", i + 1);
+            arr[i] = get_int(prompt, VALUE_MIN, VALUE_MAX);
+        }
+    } else {
+        int low = get_int("Minimum value: ", VALUE_MIN, VALUE_MAX);
+        int high = get_int("Maximum value: ", low, VALUE_MAX);
+        int span = high - low + 1;
+        for (int i = 0; i < size; i++) {
+            arr[i] = low + rand() % span;
+        }
+    }
+
+    *count = size;
+    return true;
+}
+
+/* Colors the two selected slots, which may be -1 to skip highlighting. */
+void print_array_colored(const int *arr, int count, int index_a, int index_b,
+                         const char *color_a, const char *color_b)
+{
+    printf("[");
+    for (int i = 0; i < count; i++) {
+        const char *color = NULL;
+        if (i == index_a) {
+            color = color_a;
+        }
+        if (i == index_b) {
+            color = color_b;
+        }
+
+        if (i > 0) {
+            printf(", ");
+        }
+        if (color != NULL) {
+            printf("%s", color);
+        }
+        printf("%d", arr[i]);
+        if (color != NULL) {
+            printf("%s", COLOR_RESET);
+        }
+    }
+    printf("]\n");
+}
